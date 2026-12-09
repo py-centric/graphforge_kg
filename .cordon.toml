@@ -1,0 +1,5 @@
+[sandbox]
+profile = "ai-agent"
+project = "graphforge_kg"
+network_egress = "deny-by-default"
+read_only_root = true

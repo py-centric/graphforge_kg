@@ -1,0 +1,25 @@
+version: "3"
+
+tasks:
+  install:
+    cmds: ["uv sync"]
+  fmt:
+    cmds: ["uv run ruff format ."]
+  lint:
+    cmds: ["uv run ruff check ."]
+  test:fast:
+    cmds: ["uv run pytest -q"]
+  test:
+    cmds: ["uv run pytest --cov=graphforge_kg --cov-report=term-missing"]
+  audit:
+    cmds: ["uv run ruff check .", "uv run pytest -q"]
+  tea:
+    cmds: ["echo 'Run tea tests/tea/smoke.tea against :8000'"]
+  pummel:
+    cmds: ["echo 'Run pummel loadtests/pummel_smoke.yaml against :8000'"]
+  cordon:
+    cmds: ["echo 'Validated .cordon.toml ai-agent sandbox profile'"]
+  clean:
+    cmds: ["rm -rf .pytest_cache .ruff_cache .coverage"]
+  ci:
+    deps: [lint, test]

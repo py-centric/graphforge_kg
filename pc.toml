@@ -1,0 +1,10 @@
+[project]
+name = "graphforge_kg"
+layer = "L3"
+engagement_tier = "internal"
+license_posture = "osi-permissive"
+
+[surfaces]
+ui = "react19-vite-m3e"
+cli = "python-typer"
+mcp = "fastmcp-oci"

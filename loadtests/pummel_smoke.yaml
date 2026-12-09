@@ -1,0 +1,5 @@
+scenario: graphforge_kg_smoke
+target: http://127.0.0.1:8000/health
+concurrency: 10
+duration: 10s
+sla_p95_ms: 200
