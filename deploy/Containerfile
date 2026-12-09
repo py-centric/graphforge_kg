@@ -1,8 +1,9 @@
-FROM python:3.12-slim
+FROM localhost/pycentric-venture-base:1.0.0
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir . && useradd -m appuser
+COPY web/dist ./web/dist
+RUN pip install --no-cache-dir --no-deps --no-build-isolation .
 USER appuser
-EXPOSE 8000
-CMD ["granian", "--interface", "asgi", "--host", "0.0.0.0", "--port", "8000", "graphforge_kg.api.app:app"]
+EXPOSE 8401
+CMD ["granian", "--interface", "asgi", "--host", "0.0.0.0", "--port", "8401", "graphforge_kg.api.app:app"]

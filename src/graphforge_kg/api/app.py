@@ -137,7 +137,7 @@ def build_app() -> Litestar:
         revoke_identity,
         evaluate,
     ]
-    dist_dir = Path(__file__).resolve().parents[3] / "web" / "dist"
+    dist_dir = Path("/app/web/dist") if Path("/app/web/dist").exists() else Path(__file__).resolve().parents[3] / "web" / "dist"
     if dist_dir.exists():
         handlers.append(create_static_files_router(path="/", directories=[dist_dir], html_mode=True))
     return Litestar(route_handlers=handlers)
