@@ -1,0 +1,1322 @@
+{
+  "status": "NEEDS_USER_DECISION",
+  "passed_all_gates": false,
+  "scaffold": null,
+  "lint": {
+    "valid": false,
+    "issues": [
+      "Missing mandatory statutory keyword(s) in spoken dialogue: ['popia', 'recorded', 'quality', 'compliance']"
+    ],
+    "em_dash_violation_lines": [],
+    "total_turns": 1,
+    "speakers": [
+      "HOST"
+    ],
+    "total_spoken_words": 35,
+    "clean_verbatim_reference": "Welcome to GraphForge KG, a sovereign PyCentric venture for Code & Document Knowledge Graph. Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer. Built under MIT licensing with Litestar, FastMCP, and a React 19 Three.js 3D UI.",
+    "statutory_keywords_check": {
+      "popia": false,
+      "recorded": false,
+      "quality": false,
+      "compliance": false
+    },
+    "missing_statutory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "wrylies_count": 0,
+    "wrylies_detected": [],
+    "unmapped_wrylies": [],
+    "south_african_lexicon_hits": [
+      "pycentric"
+    ],
+    "oov_words_using_g2p_scanner": {
+      "3d": "θɹˈiː dˈiː",
+      "code": "kˈoʊd",
+      "codebase": "kˈoʊdbeɪs",
+      "document": "dˈɑːkjuːmənt",
+      "explorer": "ɛksplˈɔːɹɚ",
+      "fastmcp": "fˈæstmkp",
+      "graph": "ɡɹˈæf",
+      "graphforge": "ɡɹˈæffɔːɹʤ",
+      "js": "ʤˌeɪˈɛs",
+      "kg": "kˌeɪʤˈiː",
+      "knowledge": "nˈɑːlɪʤ",
+      "licensing": "lˈaɪsənsɪŋ",
+      "litestar": "lˈaɪtstɑːɹ",
+      "mit": "mˈɪt",
+      "pdf": "pˌiːdˌiːˈɛf",
+      "react": "ɹɪˈækt",
+      "sovereign": "sˈɑːvɚɹˌɪn",
+      "sql": "ˌɛskjˌuːˈɛl",
+      "ui": "jˌuːˈaɪ",
+      "venture": "vˈɛnʧɚ"
+    },
+    "suggested_custom_dictionary_stubs": {
+      "3d": "θɹˈiː dˈiː",
+      "code": "kˈoʊd",
+      "codebase": "kˈoʊdbeɪs",
+      "document": "dˈɑːkjuːmənt",
+      "explorer": "ɛksplˈɔːɹɚ",
+      "fastmcp": "fˈæstmkp",
+      "graph": "ɡɹˈæf",
+      "graphforge": "ɡɹˈæffɔːɹʤ",
+      "js": "ʤˌeɪˈɛs",
+      "kg": "kˌeɪʤˈiː",
+      "knowledge": "nˈɑːlɪʤ",
+      "licensing": "lˈaɪsənsɪŋ",
+      "litestar": "lˈaɪtstɑːɹ",
+      "mit": "mˈɪt",
+      "pdf": "pˌiːdˌiːˈɛf",
+      "react": "ɹɪˈækt",
+      "sovereign": "sˈɑːvɚɹˌɪn",
+      "sql": "ˌɛskjˌuːˈɛl",
+      "ui": "jˌuːˈaɪ",
+      "venture": "vˈɛnʧɚ"
+    },
+    "turns_breakdown": [
+      {
+        "turn_index": 0,
+        "speaker": "HOST",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [
+          "auto:inhale"
+        ],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "Welcome to GraphForge KG, a sovereign PyCentric venture for Code & Document Knowledge Graph. Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer. Built under MIT licensing with Litestar, FastMCP, and a React 19 Three.js 3D UI."
+      }
+    ]
+  },
+  "lexicon": {
+    "input_text": "Welcome to GraphForge KG, a sovereign PyCentric venture for Code & Document Knowledge Graph. Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer. Built under MIT licensing with Litestar, FastMCP, and a React 19 Three.js 3D UI.",
+    "custom_dictionary_entries_applied": {},
+    "saved_dictionary_path": null,
+    "full_phonemized_ipa": "wˈɛlkʌm tə ɡɹˈæf fˈɔːɹʤ kˌeɪʤˈiː, ɐ sˈɑːvɚɹˌɪn paɪˈsɛntɹɪk vˈɛnʧɚ fɔːɹ kˈoʊd ænd dˈɑːkjuːmənt nˈɑːlɪʤ ɡɹˈæf. sˈɑːvɚɹˌɪn kˈoʊdbeɪs, ˌɛskjˌuːˈɛl ænd pˌiːdˌiːˈɛf nˈɑːlɪʤɡɹˈæf ɛksplˈɔːɹɚ. bˈɪlt ˌʌndɚɹ ˌɛmˌaɪtˈiː lˈaɪsənsɪŋ wɪð lˈaɪtstɑːɹ, fˈæst ˌɛmsˌiːpˈiː, ænd ɐ ɹɪˈækt nˈaɪntiːn θɹˈiː.ʤˌeɪˈɛs θɹˈiː dˈiː jˌuːˈaɪ.",
+    "kokoro_token_ids": [
+      0,
+      65,
+      156,
+      86,
+      54,
+      53,
+      138,
+      55,
+      16,
+      62,
+      83,
+      16,
+      92,
+      123,
+      156,
+      72,
+      48,
+      16,
+      48,
+      156,
+      76,
+      158,
+      123,
+      82,
+      16,
+      53,
+      157,
+      47,
+      102,
+      82,
+      156,
+      51,
+      158,
+      3,
+      16,
+      70,
+      16,
+      61,
+      156,
+      69,
+      158,
+      64,
+      85,
+      123,
+      157,
+      102,
+      56,
+      16,
+      58,
+      43,
+      102,
+      61,
+      156,
+      86,
+      56,
+      62,
+      123,
+      102,
+      53,
+      16,
+      64,
+      156,
+      86,
+      56,
+      133,
+      85,
+      16,
+      48,
+      76,
+      158,
+      123,
+      16,
+      53,
+      156,
+      57,
+      135,
+      46,
+      16,
+      72,
+      56,
+      46,
+      16,
+      46,
+      156,
+      69,
+      158,
+      53,
+      52,
+      63,
+      158,
+      55,
+      83,
+      56,
+      62,
+      16,
+      56,
+      156,
+      69,
+      158,
+      54,
+      102,
+      82,
+      16,
+      92,
+      123,
+      156,
+      72,
+      48,
+      4,
+      16,
+      61,
+      156,
+      69,
+      158,
+      64,
+      85,
+      123,
+      157,
+      102,
+      56,
+      16,
+      53,
+      156,
+      57,
+      135,
+      46,
+      44,
+      47,
+      102,
+      61,
+      3,
+      16,
+      157,
+      86,
+      61,
+      53,
+      52,
+      157,
+      63,
+      158,
+      156,
+      86,
+      54,
+      16,
+      72,
+      56,
+      46,
+      16,
+      58,
+      157,
+      51,
+      158,
+      46,
+      157,
+      51,
+      158,
+      156,
+      86,
+      48,
+      16,
+      56,
+      156,
+      69,
+      158,
+      54,
+      102,
+      82,
+      92,
+      123,
+      156,
+      72,
+      48,
+      16,
+      86,
+      53,
+      61,
+      58,
+      54,
+      156,
+      76,
+      158,
+      123,
+      85,
+      4,
+      16,
+      44,
+      156,
+      102,
+      54,
+      62,
+      16,
+      157,
+      138,
+      56,
+      46,
+      85,
+      123,
+      16,
+      157,
+      86,
+      55,
+      157,
+      43,
+      102,
+      62,
+      156,
+      51,
+      158,
+      16,
+      54,
+      156,
+      43,
+      102,
+      61,
+      83,
+      56,
+      61,
+      102,
+      112,
+      16,
+      65,
+      102,
+      81,
+      16,
+      54,
+      156,
+      43,
+      102,
+      62,
+      61,
+      62,
+      69,
+      158,
+      123,
+      3,
+      16,
+      48,
+      156,
+      72,
+      61,
+      62,
+      16,
+      157,
+      86,
+      55,
+      61,
+      157,
+      51,
+      158,
+      58,
+      156,
+      51,
+      158,
+      3,
+      16,
+      72,
+      56,
+      46,
+      16,
+      70,
+      16,
+      123,
+      102,
+      156,
+      72,
+      53,
+      62,
+      16,
+      56,
+      156,
+      43,
+      102,
+      56,
+      62,
+      51,
+      158,
+      56,
+      16,
+      119,
+      123,
+      156,
+      51,
+      158,
+      4,
+      82,
+      157,
+      47,
+      102,
+      156,
+      86,
+      61,
+      16,
+      119,
+      123,
+      156,
+      51,
+      158,
+      16,
+      46,
+      156,
+      51,
+      158,
+      16,
+      52,
+      157,
+      63,
+      158,
+      156,
+      43,
+      102,
+      4,
+      0
+    ],
+    "token_count": 312,
+    "word_lookup_trace": [
+      {
+        "word": "welcome",
+        "source": "common_english_ipa",
+        "ipa": "wˈɛlkʌm",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          86,
+          54,
+          53,
+          138,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "to",
+        "source": "common_english_ipa",
+        "ipa": "tuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "graphforge",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɡɹˈæffɔːɹʤ",
+        "kokoro_token_ids": [
+          0,
+          92,
+          123,
+          156,
+          72,
+          48,
+          48,
+          76,
+          158,
+          123,
+          82,
+          0
+        ]
+      },
+      {
+        "word": "kg",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kˌeɪʤˈiː",
+        "kokoro_token_ids": [
+          0,
+          53,
+          157,
+          47,
+          102,
+          82,
+          156,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "a",
+        "source": "common_english_ipa",
+        "ipa": "ˈeɪ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          47,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "sovereign",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "sˈɑːvɚɹˌɪn",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          69,
+          158,
+          64,
+          85,
+          123,
+          157,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "pycentric",
+        "source": "south_african_lexicon",
+        "ipa": "paɪˈsɛntɹɪk",
+        "kokoro_token_ids": [
+          0,
+          58,
+          43,
+          102,
+          61,
+          156,
+          86,
+          56,
+          62,
+          123,
+          102,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "venture",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "vˈɛnʧɚ",
+        "kokoro_token_ids": [
+          0,
+          64,
+          156,
+          86,
+          56,
+          133,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "for",
+        "source": "common_english_ipa",
+        "ipa": "fɔːɹ",
+        "kokoro_token_ids": [
+          0,
+          48,
+          76,
+          158,
+          123,
+          0
+        ]
+      },
+      {
+        "word": "code",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kˈoʊd",
+        "kokoro_token_ids": [
+          0,
+          53,
+          156,
+          57,
+          135,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "document",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈɑːkjuːmənt",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          69,
+          158,
+          53,
+          52,
+          63,
+          158,
+          55,
+          83,
+          56,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "knowledge",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "nˈɑːlɪʤ",
+        "kokoro_token_ids": [
+          0,
+          56,
+          156,
+          69,
+          158,
+          54,
+          102,
+          82,
+          0
+        ]
+      },
+      {
+        "word": "graph",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɡɹˈæf",
+        "kokoro_token_ids": [
+          0,
+          92,
+          123,
+          156,
+          72,
+          48,
+          0
+        ]
+      },
+      {
+        "word": "sovereign",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "sˈɑːvɚɹˌɪn",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          69,
+          158,
+          64,
+          85,
+          123,
+          157,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "codebase",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kˈoʊdbeɪs",
+        "kokoro_token_ids": [
+          0,
+          53,
+          156,
+          57,
+          135,
+          46,
+          44,
+          47,
+          102,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "sql",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˌɛskjˌuːˈɛl",
+        "kokoro_token_ids": [
+          0,
+          157,
+          86,
+          61,
+          53,
+          52,
+          157,
+          63,
+          158,
+          156,
+          86,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "pdf",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pˌiːdˌiːˈɛf",
+        "kokoro_token_ids": [
+          0,
+          58,
+          157,
+          51,
+          158,
+          46,
+          157,
+          51,
+          158,
+          156,
+          86,
+          48,
+          0
+        ]
+      },
+      {
+        "word": "knowledge-graph",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "nˈɑːlɪʤɡɹˈæf",
+        "kokoro_token_ids": [
+          0,
+          56,
+          156,
+          69,
+          158,
+          54,
+          102,
+          82,
+          92,
+          123,
+          156,
+          72,
+          48,
+          0
+        ]
+      },
+      {
+        "word": "explorer",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɛksplˈɔːɹɚ",
+        "kokoro_token_ids": [
+          0,
+          86,
+          53,
+          61,
+          58,
+          54,
+          156,
+          76,
+          158,
+          123,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "built",
+        "source": "common_english_ipa",
+        "ipa": "bˈɪlt",
+        "kokoro_token_ids": [
+          0,
+          44,
+          156,
+          102,
+          54,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "under",
+        "source": "common_english_ipa",
+        "ipa": "ˈʌndɚ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          138,
+          56,
+          46,
+          85,
+          0
+        ]
+      },
+      {
+        "word": "mit",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "mˈɪt",
+        "kokoro_token_ids": [
+          0,
+          55,
+          156,
+          102,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "licensing",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "lˈaɪsənsɪŋ",
+        "kokoro_token_ids": [
+          0,
+          54,
+          156,
+          43,
+          102,
+          61,
+          83,
+          56,
+          61,
+          102,
+          112,
+          0
+        ]
+      },
+      {
+        "word": "with",
+        "source": "common_english_ipa",
+        "ipa": "wɪð",
+        "kokoro_token_ids": [
+          0,
+          65,
+          102,
+          81,
+          0
+        ]
+      },
+      {
+        "word": "litestar",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "lˈaɪtstɑːɹ",
+        "kokoro_token_ids": [
+          0,
+          54,
+          156,
+          43,
+          102,
+          62,
+          61,
+          62,
+          69,
+          158,
+          123,
+          0
+        ]
+      },
+      {
+        "word": "fastmcp",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "fˈæstmkp",
+        "kokoro_token_ids": [
+          0,
+          48,
+          156,
+          72,
+          61,
+          62,
+          55,
+          53,
+          58,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "a",
+        "source": "common_english_ipa",
+        "ipa": "ˈeɪ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          47,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "react",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɹɪˈækt",
+        "kokoro_token_ids": [
+          0,
+          123,
+          102,
+          156,
+          72,
+          53,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "19",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "nˈaɪntiːn",
+        "kokoro_token_ids": [
+          0,
+          56,
+          156,
+          43,
+          102,
+          56,
+          62,
+          51,
+          158,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "three",
+        "source": "common_english_ipa",
+        "ipa": "θɹˈiː",
+        "kokoro_token_ids": [
+          0,
+          119,
+          123,
+          156,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "js",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ʤˌeɪˈɛs",
+        "kokoro_token_ids": [
+          0,
+          82,
+          157,
+          47,
+          102,
+          156,
+          86,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "3d",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "θɹˈiː dˈiː",
+        "kokoro_token_ids": [
+          0,
+          119,
+          123,
+          156,
+          51,
+          158,
+          16,
+          46,
+          156,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "ui",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "jˌuːˈaɪ",
+        "kokoro_token_ids": [
+          0,
+          52,
+          157,
+          63,
+          158,
+          156,
+          43,
+          102,
+          0
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "NEEDS_USER_DECISION",
+    "passed_all_gates": false,
+    "min_adherence_target": 50.0,
+    "auto_retry_performed": false,
+    "wav_output_path": "/home/v/Projects/L3_ventures/graphforge_kg/media/graphforge_kg_walkthrough.wav",
+    "synthesis": {
+      "status": "success",
+      "sample_rate_hz": 24000,
+      "duration_sec": 19.182,
+      "engine_resolved": "kokoro_onnx",
+      "turns": [
+        {
+          "turn_index": 0,
+          "speaker": "HOST",
+          "voice_id": "af_heart",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.0,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [
+            "auto:inhale"
+          ],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 0,
+          "end_ms": 19182,
+          "duration_ms": 19182,
+          "clean_text": "Welcome to GraphForge KG, a sovereign PyCentric venture for Code & Document Knowledge Graph. Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer. Built under MIT licensing with Litestar, FastMCP, and a React 19 Three.js 3D UI."
+        }
+      ]
+    },
+    "subtitles": null,
+    "stt": {
+      "status": "success",
+      "transcript": "Welcome to Graph Forge KG, a sovereign pysentric venture for code and document knowledge graph. Sovereign codebase, SQL and PDF Knowledge Graph Explorer, built under MIT licensing with state star, fast MCP, and a React 193, J.S. 3D UI.",
+      "stt_engine_resolved": "faster_whisper_tiny",
+      "segments": [
+        {
+          "text": "Welcome to Graph Forge KG, a sovereign pysentric venture for code and document knowledge",
+          "start_ms": 0,
+          "end_ms": 6140,
+          "confidence": 0.838
+        },
+        {
+          "text": "graph.",
+          "start_ms": 6140,
+          "end_ms": 6820,
+          "confidence": 0.976
+        },
+        {
+          "text": "Sovereign codebase, SQL and PDF Knowledge Graph Explorer, built under MIT licensing with",
+          "start_ms": 7140,
+          "end_ms": 13160,
+          "confidence": 0.832
+        },
+        {
+          "text": "state star, fast MCP, and a React 193, J.S. 3D UI.",
+          "start_ms": 13330,
+          "end_ms": 19070,
+          "confidence": 0.645
+        }
+      ]
+    },
+    "score": {
+      "adherence_score": 42.86,
+      "wer": 0.5714,
+      "cer": 0.1354,
+      "total_reference_words": 35,
+      "correct_words": 19,
+      "substitutions": 16,
+      "deletions": 0,
+      "insertions": 4,
+      "wrylies_detected": [],
+      "statutory_compliance_passed": true,
+      "statutory_findings": {},
+      "alignment_diff": [
+        {
+          "type": "equal",
+          "expected": [
+            "Welcome",
+            "to"
+          ],
+          "actual": [
+            "Welcome",
+            "to"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "Graph"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "GraphForge"
+          ],
+          "actual": [
+            "Forge"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "KG,",
+            "a",
+            "sovereign"
+          ],
+          "actual": [
+            "KG,",
+            "a",
+            "sovereign"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "PyCentric"
+          ],
+          "actual": [
+            "pysentric"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "venture",
+            "for"
+          ],
+          "actual": [
+            "venture",
+            "for"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Code",
+            "&",
+            "Document",
+            "Knowledge",
+            "Graph."
+          ],
+          "actual": [
+            "code",
+            "and",
+            "document",
+            "knowledge",
+            "graph."
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "Sovereign"
+          ],
+          "actual": [
+            "Sovereign"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Codebase,"
+          ],
+          "actual": [
+            "codebase,"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "SQL"
+          ],
+          "actual": [
+            "SQL"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "&"
+          ],
+          "actual": [
+            "and"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "PDF"
+          ],
+          "actual": [
+            "PDF"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "Knowledge"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Knowledge-Graph",
+            "Explorer.",
+            "Built"
+          ],
+          "actual": [
+            "Graph",
+            "Explorer,",
+            "built"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "under",
+            "MIT",
+            "licensing",
+            "with"
+          ],
+          "actual": [
+            "under",
+            "MIT",
+            "licensing",
+            "with"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "state",
+            "star,"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Litestar,",
+            "FastMCP,"
+          ],
+          "actual": [
+            "fast",
+            "MCP,"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and",
+            "a",
+            "React"
+          ],
+          "actual": [
+            "and",
+            "a",
+            "React"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "19",
+            "Three.js"
+          ],
+          "actual": [
+            "193,",
+            "J.S."
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "3D",
+            "UI."
+          ],
+          "actual": [
+            "3D",
+            "UI."
+          ]
+        }
+      ],
+      "normalized_reference": "Welcome to GraphForge KG, a sovereign PyCentric venture for Code & Document Knowledge Graph. Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer. Built under MIT licensing with Litestar, FastMCP, and a React 19 Three.js 3D UI.",
+      "normalized_hypothesis": "Welcome to Graph Forge KG, a sovereign pysentric venture for code and document knowledge graph. Sovereign codebase, SQL and PDF Knowledge Graph Explorer, built under MIT licensing with state star, fast MCP, and a React 193, J.S. 3D UI."
+    },
+    "audio_quality_audit": {
+      "duration_sec": 19.182,
+      "sample_rate_hz": 24000,
+      "num_samples": 460368,
+      "clipping_ratio": 0.0,
+      "clipped_samples": 0,
+      "dropout_count": 0,
+      "dropout_duration_sec": 0.0,
+      "rms_jump_count": 38,
+      "integrated_lufs": -21.8,
+      "dc_offset": -0.00014,
+      "quality_score": 70.0,
+      "is_acceptable": true,
+      "issues": [
+        "Sudden gain fluctuations detected: 38 abrupt RMS jumps (> 18 dB).",
+        "Sub-10ms transient clicks or chunk-boundary discontinuities detected: 30 instances."
+      ],
+      "transient_click_count": 30,
+      "plosive_pop_count": 0,
+      "presence_ratio_db": -9.69,
+      "sibilance_centroid_hz": 5585.1
+    },
+    "custom_dictionary_applied": {},
+    "recommended_dictionary_entries": {
+      "graphforge": "ɡɹˈæffɔːɹʤ",
+      "pycentric": "paɪˈsɛntɹɪk",
+      "code": "kˈoʊd",
+      "document": "dˈɑːkjuːmənt",
+      "knowledge": "nˈɑːlɪʤ",
+      "graph": "ɡɹˈæf",
+      "codebase": "kˈoʊdbeɪs",
+      "knowledge-graph": "nˈɑːlɪʤɡɹˈæf",
+      "explorer": "ɛksplˈɔːɹɚ",
+      "built": "bˈɪlt",
+      "litestar": "lˈaɪtstɑːɹ",
+      "fastmcp": "fˈæstmkp",
+      "threejs": "θɹˈiːʤz"
+    },
+    "user_decision_prompt": "Script adherence (42.86%) is below 50.0% or statutory compliance failed (True). Apply `recommended_dictionary_entries` via `--entry`, switch `--cadence deliberate`, or re-run with `--auto-retry`."
+  },
+  "preset_export": {
+    "id": "custom_studio_pipeline",
+    "title": "CIP Voice Studio Pipeline Script",
+    "domain": "Custom Conversational Flow",
+    "language": "en-US",
+    "script": "HOST: Welcome to GraphForge KG, a sovereign PyCentric venture for Code & Document Knowledge Graph. Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer. Built under MIT licensing with Litestar, FastMCP, and a React 19 Three.js 3D UI.",
+    "mandatory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "expected_wrylies": []
+  }
+}
