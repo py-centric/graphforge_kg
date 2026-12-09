@@ -1,4 +1,7 @@
-# Tea E2E Smoke Contract for GraphForge KG
+# Tea E2E Smoke Contract for GraphForge KG (GL-07)
 GET /health -> 200
+GET /health/readiness -> 200
+GET /health/dependencies -> 200
 GET /v1/pricing -> 200
-POST /v1/evaluate {} -> 201
+GET /v1/popia/retention -> 200
+POST /v1/evaluate {} -> 400

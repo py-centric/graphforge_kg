@@ -1,0 +1,14 @@
+http:
+  routers:
+    graphforge_kg-uat:
+      rule: "Host(`graphforge_kg.pycentric.co.za`)"
+      entryPoints: ["websecure"]
+      middlewares: ["uat-auth"]
+      service: "graphforge_kg-svc"
+      tls:
+        certResolver: "letsencrypt"
+  services:
+    graphforge_kg-svc:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8000"

@@ -1,0 +1,57 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "graphforge_kg-sbom",
+  "documentNamespace": "https://pycentric.co.za/spdx/graphforge_kg-1.0.0",
+  "creationInfo": {
+    "created": "2026-12-09T03:35:00Z",
+    "creators": [
+      "Tool: pycentric-orr-gatekeeper-1.0"
+    ]
+  },
+  "packages": [
+    {
+      "name": "graphforge_kg",
+      "SPDXID": "SPDXRef-graphforge_kg",
+      "versionInfo": "1.0.0",
+      "licenseConcluded": "MIT"
+    },
+    {
+      "name": "litestar",
+      "SPDXID": "SPDXRef-litestar",
+      "versionInfo": ">=2.14.0",
+      "licenseConcluded": "MIT"
+    },
+    {
+      "name": "pydantic",
+      "SPDXID": "SPDXRef-pydantic",
+      "versionInfo": ">=2.10.0",
+      "licenseConcluded": "MIT"
+    },
+    {
+      "name": "typer",
+      "SPDXID": "SPDXRef-typer",
+      "versionInfo": ">=0.15.0",
+      "licenseConcluded": "MIT"
+    },
+    {
+      "name": "granian",
+      "SPDXID": "SPDXRef-granian",
+      "versionInfo": ">=1.7.0",
+      "licenseConcluded": "BSD-3-Clause"
+    },
+    {
+      "name": "react",
+      "SPDXID": "SPDXRef-react",
+      "versionInfo": "^19.0.0",
+      "licenseConcluded": "MIT"
+    },
+    {
+      "name": "three",
+      "SPDXID": "SPDXRef-three",
+      "versionInfo": "^0.172.0",
+      "licenseConcluded": "MIT"
+    }
+  ]
+}

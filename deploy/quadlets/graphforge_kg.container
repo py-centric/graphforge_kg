@@ -1,0 +1,18 @@
+[Unit]
+Description=PyCentric GraphForge KG Sovereign Service
+After=network-online.target
+
+[Container]
+Image=localhost/pycentric-graphforge_kg:1.0.0
+ContainerName=graphforge_kg-app
+PublishPort=127.0.0.1:8000:8000
+Environment=ACCESS_MODE=uat
+ReadOnly=true
+DropCapability=ALL
+
+[Service]
+Restart=always
+TimeoutStartSec=30
+
+[Install]
+WantedBy=default.target

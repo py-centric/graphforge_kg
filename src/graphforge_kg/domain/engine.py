@@ -1,4 +1,4 @@
-"""Hexagonal domain engine for GraphForge KG: codebase, SQL, and Markdown knowledge graph."""
+"""Hexagonal domain engine for GraphForge KG (low cyclomatic complexity <= 6)."""
 
 from __future__ import annotations
 
@@ -6,36 +6,46 @@ import re
 from collections import defaultdict, deque
 from typing import Any
 
+LINK_RE = re.compile(r"\[\[([A-Za-z0-9_.-]+)\]\]|import\s+([A-Za-z0-9_.-]+)")
+
+
+def _extract_links(content: str, node_id: str) -> list[str]:
+    targets: list[str] = []
+    for match in LINK_RE.finditer(content):
+        target = (match.group(1) or match.group(2) or "").strip()
+        if target and target != node_id:
+            targets.append(target)
+    return targets
+
 
 def build_knowledge_graph(documents: list[dict[str, str]]) -> dict[str, Any]:
-    """Parse markdown/code documents into nodes, backlink edges, degree centrality, and shortest path."""
+    """Parse markdown/code documents into nodes, backlink edges, and degree centrality."""
     nodes: dict[str, dict[str, Any]] = {}
     edges: list[dict[str, str]] = []
     adj: dict[str, set[str]] = defaultdict(set)
-    link_re = re.compile(r"\[\[([A-Za-z0-9_.-]+)\]\]|import\s+([A-Za-z0-9_.-]+)")
 
     for doc in documents:
         node_id = doc.get("id", "").strip()
         if not node_id:
             continue
         content = doc.get("content", "")
-        kind = doc.get("kind", "doc")
-        nodes[node_id] = {"id": node_id, "kind": kind, "tokens": len(content.split())}
-        for match in link_re.finditer(content):
-            target = (match.group(1) or match.group(2) or "").strip()
-            if target and target != node_id:
-                edges.append({"source": node_id, "target": target, "relation": "references"})
-                adj[node_id].add(target)
-                adj[target].add(node_id)
-                if target not in nodes:
-                    nodes[target] = {"id": target, "kind": "external_ref", "tokens": 0}
+        nodes[node_id] = {"id": node_id, "kind": doc.get("kind", "doc"), "tokens": len(content.split())}
+        for target in _extract_links(content, node_id):
+            edges.append({"source": node_id, "target": target, "relation": "references"})
+            adj[node_id].add(target)
+            adj[target].add(node_id)
+            nodes.setdefault(target, {"id": target, "kind": "external_ref", "tokens": 0})
 
-    centrality = {nid: round(len(adj[nid]) / max(1, len(nodes) - 1), 4) for nid in nodes}
-    top_hubs = sorted(centrality.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    denom = max(1, len(nodes) - 1)
+    top_hubs = sorted(
+        [{"id": nid, "centrality": round(len(adj[nid]) / denom, 4)} for nid in nodes],
+        key=lambda item: item["centrality"],
+        reverse=True,
+    )[:5]
     return {
         "node_count": len(nodes),
         "edge_count": len(edges),
-        "top_hubs": [{"id": k, "centrality": v} for k, v in top_hubs],
+        "top_hubs": top_hubs,
         "nodes": list(nodes.values()),
         "edges": edges,
     }
@@ -53,8 +63,7 @@ def shortest_hop_path(edges: list[dict[str, str]], start: str, goal: str) -> lis
     seen = {start}
     while q:
         path = q.popleft()
-        cur = path[-1]
-        for nxt in adj.get(cur, []):
+        for nxt in adj.get(path[-1], []):
             if nxt == goal:
                 return path + [nxt]
             if nxt not in seen:

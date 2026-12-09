@@ -29,10 +29,36 @@ body {
   line-height: 1.5;
 }
 
+.shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+.shell.collapsed {
+  grid-template-columns: 76px 1fr;
+}
+@media (max-width: 839px) {
+  .shell, .shell.collapsed {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.kpi { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+
 button {
   min-width: 48px;
   min-height: 48px;
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.05rem;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -40,7 +66,6 @@ button {
   cursor: pointer;
   font-weight: 600;
 }
-
 button.primary {
   background: var(--accent);
   color: #ffffff;
@@ -53,7 +78,19 @@ dialog {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1.5rem;
-  max-width: 560px;
+  max-width: 580px;
+}
+
+footer.pycentric-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

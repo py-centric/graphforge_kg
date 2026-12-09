@@ -1,5 +1,30 @@
-scenario: graphforge_kg_smoke
-target: http://127.0.0.1:8000/health
-concurrency: 10
-duration: 10s
-sla_p95_ms: 200
+# Pummel SLA Smoke Load Test for graphforge_kg (ADR-L0-DX-07)
+execution:
+  - concurrency: 10
+    ramp-up: 2s
+    hold-for: 5s
+    scenario: graphforge_kg-smoke
+
+scenarios:
+  graphforge_kg-smoke:
+    requests:
+      - url: "http://127.0.0.1:8301/health"
+        method: GET
+        label: "graphforge_kg-health"
+        assert:
+          - subject: http-code
+            contains:
+              - "200"
+
+reporting:
+  - module: passfail
+    sla:
+      - metric: p95-response-time
+        threshold: 200.0
+        action: stop
+      - metric: p99-response-time
+        threshold: 500.0
+        action: stop
+      - metric: fail-rate
+        threshold: 0.0
+        action: stop
