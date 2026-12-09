@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+
 import typer
 
 from graphforge_kg.api.app import STANDARD_PRICE_USD, STANDARD_PRICE_ZAR_CENTS
@@ -20,11 +21,15 @@ def doctor() -> None:
 @app.command()
 def pricing() -> None:
     """Emit integer ZAR-cent pricing corridor."""
-    typer.echo(json.dumps({
-        "service": "graphforge_kg",
-        "standard_monthly_zar_cents": STANDARD_PRICE_ZAR_CENTS,
-        "standard_monthly_usd": STANDARD_PRICE_USD,
-    }))
+    typer.echo(
+        json.dumps(
+            {
+                "service": "graphforge_kg",
+                "standard_monthly_zar_cents": STANDARD_PRICE_ZAR_CENTS,
+                "standard_monthly_usd": STANDARD_PRICE_USD,
+            }
+        )
+    )
 
 
 @app.command()

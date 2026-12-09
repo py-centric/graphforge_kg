@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from collections import defaultdict, deque
 import re
+from collections import defaultdict, deque
 from typing import Any
 
 
@@ -30,10 +30,7 @@ def build_knowledge_graph(documents: list[dict[str, str]]) -> dict[str, Any]:
                 if target not in nodes:
                     nodes[target] = {"id": target, "kind": "external_ref", "tokens": 0}
 
-    centrality = {
-        nid: round(len(adj[nid]) / max(1, len(nodes) - 1), 4)
-        for nid in nodes
-    }
+    centrality = {nid: round(len(adj[nid]) / max(1, len(nodes) - 1), 4) for nid in nodes}
     top_hubs = sorted(centrality.items(), key=lambda kv: kv[1], reverse=True)[:5]
     return {
         "node_count": len(nodes),
@@ -73,7 +70,9 @@ def evaluate_payload(payload: dict[str, Any]) -> dict[str, Any]:
         {"id": "popia_policy", "kind": "markdown", "content": "[[audit_ledger]]"},
     ]
     graph = build_knowledge_graph(docs)
-    path = shortest_hop_path(graph["edges"], payload.get("start", "auth_service"), payload.get("goal", "audit_ledger"))
+    path = shortest_hop_path(
+        graph["edges"], payload.get("start", "auth_service"), payload.get("goal", "audit_ledger")
+    )
     return {
         "engine": "graphforge_kg",
         "status": "ok",
