@@ -17,6 +17,22 @@ const NAV_ITEMS: { id: NavTab; label: string; short: string; keyHint: string }[]
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>("obsidian");
+  const [calmMode, setCalmMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem("pycentric_calm_mode") === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.calm = calmMode ? "true" : "false";
+    try {
+      window.localStorage.setItem("pycentric_calm_mode", String(calmMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [calmMode]);
   const [activeTab, setActiveTab] = useState<NavTab>("explorer");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [rbacRole, setRbacRole] = useState<RbacRole>("Principal Architect (Admin)");
@@ -221,6 +237,16 @@ export function App() {
                 <span className="session-role">{rbacRole}</span>
               </div>
             </div>
+
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setCalmMode((prev) => !prev)}
+              aria-pressed={calmMode}
+              title="Calm Mode (reduce motion & saturate)"
+            >
+              {calmMode ? "Calm: On" : "Calm"}
+            </button>
 
             <button
               type="button"
