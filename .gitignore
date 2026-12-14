@@ -5,3 +5,6 @@ web/node_modules/
 .ruff_cache/
 .coverage
 __pycache__/
+tea.db
+.tea-cache/
+web/dist/

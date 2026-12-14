@@ -1,2 +1,13 @@
-name: graphforge_kg
-base_url: http://127.0.0.1:8000
+suts:
+  - name: "GraphForge KG Enterprise Studio"
+    type: "HTTP"
+    base_url: "http://127.0.0.1:8000"
+    security_allowlist:
+      allowed_paths:
+        - "/"
+        - "/health"
+        - "/health/*"
+        - "/metrics"
+        - "/v1/**"
+        - "/identity/**"
+    retention_days: 90

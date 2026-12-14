@@ -1,0 +1,52 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.282
+<v SPEAKER>Welcome to GraphForge KG, the</v>
+<v SPEAKER>PyCentric enterprise knowledge graph</v>
+
+2
+00:00:03.282 --> 00:00:06.565
+<v SPEAKER>and hybrid GraphRAG studio.</v>
+
+3
+00:00:06.985 --> 00:00:10.174
+<v SPEAKER>From the Obsidian Dark ontology</v>
+<v SPEAKER>explorer, architects switch</v>
+
+4
+00:00:10.174 --> 00:00:13.374
+<v SPEAKER>multi-tenant vaults, inspect entity</v>
+<v SPEAKER>lineage, and traverse relationships</v>
+
+5
+00:00:13.374 --> 00:00:16.554
+<v SPEAKER>in real time.</v>
+
+6
+00:00:16.974 --> 00:00:21.101
+<v SPEAKER>In the Cypher and GraphRAG workbench,</v>
+<v SPEAKER>queries return grounded synthesis</v>
+
+7
+00:00:21.101 --> 00:00:25.228
+<v SPEAKER>with shortest-hop paths, SHA-256</v>
+<v SPEAKER>provenance citations, and idempotent</v>
+
+8
+00:00:25.228 --> 00:00:29.355
+<v SPEAKER>engine receipts.</v>
+
+9
+00:00:29.775 --> 00:00:34.261
+<v SPEAKER>Teams ingest code and policy triples</v>
+<v SPEAKER>into the schema registry, export</v>
+
+10
+00:00:34.261 --> 00:00:38.747
+<v SPEAKER>JSON-LD or GraphML, and verify POPIA</v>
+<v SPEAKER>Section 19 cryptographic erasure in</v>
+
+11
+00:00:38.747 --> 00:00:43.235
+<v SPEAKER>under five hundred milliseconds.</v>

@@ -1,0 +1,106 @@
+# GraphForge KG Enterprise Studio GA E2E Contract Suite (:8000)
+# Run: NO_PROXY=127.0.0.1,localhost TEA_ALLOW_LOOPBACK=true tea run --parser local --no-cache tests/ga_e2e.tea
+
+# Test: GraphForge KG Enterprise GA (:8000)
+Verifies SPA bundle delivery, health probes, Prometheus metrics, ZAR pricing, POPIA retention and cryptographic erasure, multi-tenant vaults, Hybrid GraphRAG and Cypher queries, multi-format ontology exports, and RFC 7807 Idempotency-Key enforcement.
+
+## Step 1: Production SPA HTML shell
+GET http://127.0.0.1:8000/
+Expect: 200
+
+## Step 2: Health endpoint
+GET http://127.0.0.1:8000/health
+Expect: 200
+
+## Step 3: Liveness probe
+GET http://127.0.0.1:8000/health/liveness
+Expect: 200
+
+## Step 4: Readiness probe
+GET http://127.0.0.1:8000/health/readiness
+Expect: 200
+
+## Step 5: Dependencies health probe
+GET http://127.0.0.1:8000/health/dependencies
+Expect: 200
+
+## Step 6: Providers health probe
+GET http://127.0.0.1:8000/health/providers
+Expect: 200
+
+## Step 7: Prometheus metrics endpoint
+GET http://127.0.0.1:8000/metrics
+Expect: 200
+
+## Step 8: Commercial ZAR-cent pricing corridor
+GET http://127.0.0.1:8000/v1/pricing
+Expect: 200
+
+## Step 9: POPIA Section 19 retention policy
+GET http://127.0.0.1:8000/v1/popia/retention
+Expect: 200
+
+## Step 10: List multi-tenant graph vaults
+GET http://127.0.0.1:8000/v1/vaults
+Expect: 200
+
+## Step 11: Fetch Core Banking Ontology graph topology
+GET http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/graph
+Expect: 200
+
+## Step 12: Unknown vault returns RFC 7807 404
+GET http://127.0.0.1:8000/v1/vaults/nonexistent-vault/graph
+Expect: 404
+
+## Step 13: Execute Hybrid GraphRAG query with provenance citations
+POST http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/query
+Header: Content-Type: application/json
+---
+{"query": "Trace auth_service and token_store through popia_policy to audit_ledger", "mode": "graphrag"}
+---
+Expect: 200
+
+## Step 14: Execute Cypher traversal query
+POST http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/query
+Header: Content-Type: application/json
+---
+{"query": "MATCH (s:Service)-[r]->(t) RETURN s, r, t", "mode": "cypher"}
+---
+Expect: 200
+
+## Step 15: Export ontology as JSON-LD
+GET http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/export?format=jsonld
+Expect: 200
+
+## Step 16: Export ontology as GraphML
+GET http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/export?format=graphml
+Expect: 200
+
+## Step 17: Export ontology as CSV
+GET http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/export?format=csv
+Expect: 200
+
+## Step 18: Export ontology as Markdown
+GET http://127.0.0.1:8000/v1/vaults/vault-banking-ontology/export?format=markdown
+Expect: 200
+
+## Step 19: Missing Idempotency-Key returns RFC 7807 400
+POST http://127.0.0.1:8000/v1/evaluate
+Header: Content-Type: application/json
+---
+{}
+---
+Expect: 400
+
+## Step 20: Idempotent evaluate with Idempotency-Key returns 201
+POST http://127.0.0.1:8000/v1/evaluate
+Header: Content-Type: application/json
+Header: Idempotency-Key: tea-ga-eval-001
+---
+{}
+---
+Expect: 201
+
+## Step 21: POPIA cryptographic erasure under 500ms SLA
+DELETE http://127.0.0.1:8000/identity/revoke?subject_id=ga.audit@pycentric.co.za
+Expect: 200

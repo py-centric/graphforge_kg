@@ -9,6 +9,7 @@ PublishPort=127.0.0.1:8000:8000
 Environment=ACCESS_MODE=uat
 ReadOnly=true
 DropCapability=ALL
+MemoryMax=1536M
 
 [Service]
 Restart=always

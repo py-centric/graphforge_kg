@@ -1,0 +1,4 @@
+Welcome to GraphForge KG, the PyCentric enterprise knowledge graph and hybrid GraphRAG studio.
+From the Obsidian Dark ontology explorer, architects switch multi-tenant vaults, inspect entity lineage, and traverse relationships in real time.
+In the Cypher and GraphRAG workbench, queries return grounded synthesis with shortest-hop paths, SHA-256 provenance citations, and idempotent engine receipts.
+Teams ingest code and policy triples into the schema registry, export JSON-LD or GraphML, and verify POPIA Section 19 cryptographic erasure in under five hundred milliseconds.

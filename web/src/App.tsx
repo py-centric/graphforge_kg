@@ -1,149 +1,320 @@
-import React, { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { fetchVaultGraph, fetchVaults } from "./api";
+import { ExportPanel, SettingsPanel } from "./components/ExportAndSettings";
+import { GraphCanvas } from "./components/GraphCanvas";
+import { IngestionManager } from "./components/IngestionManager";
+import { OnboardingBanner, ShortcutsModal } from "./components/Modals";
+import { QueryWorkbench } from "./components/QueryWorkbench";
+import type { NavTab, RbacRole, ThemeMode, VaultGraph, VaultSummary } from "./types";
+
+const NAV_ITEMS: { id: NavTab; label: string; short: string; keyHint: string }[] = [
+  { id: "explorer", label: "Graph Explorer", short: "KG", keyHint: "1" },
+  { id: "workbench", label: "Cypher & GraphRAG", short: "RAG", keyHint: "2" },
+  { id: "ingestion", label: "Ingestion & Schema", short: "ING", keyHint: "3" },
+  { id: "export", label: "Export Ontology", short: "EXP", keyHint: "4" },
+  { id: "settings", label: "Governance & Settings", short: "GOV", keyHint: "5" },
+];
 
 export function App() {
-  const [theme, setTheme] = useState<"dark" | "light" | "high-contrast">("dark");
-  const [calmMode, setCalmMode] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>("obsidian");
+  const [activeTab, setActiveTab] = useState<NavTab>("explorer");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [activeNav, setActiveNav] = useState<"studio" | "evaluate" | "governance">("studio");
-  const [result, setResult] = useState<string>("Ready to execute idempotent /v1/evaluate request.");
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const [rbacRole, setRbacRole] = useState<RbacRole>("Principal Architect (Admin)");
+  const [vaults, setVaults] = useState<VaultSummary[]>([]);
+  const [activeVaultId, setActiveVaultId] = useState<string>("vault-banking-ontology");
+  const [graph, setGraph] = useState<VaultGraph | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [highlightedPath, setHighlightedPath] = useState<string[]>([]);
+  const [pendingQuery, setPendingQuery] = useState<string>("");
+  const [shortcutsOpen, setShortcutsOpen] = useState<boolean>(false);
+  const [showOnboarding, setShowOnboarding] = useState<boolean>(true);
+
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
-  useEffect(() => {
-    const el = mountRef.current;
-    if (!el) return;
-    const scene = new THREE.Scene();
-    const width = el.clientWidth || 720;
-    const camera = new THREE.PerspectiveCamera(45, width / 320, 0.1, 100);
-    camera.position.set(0, 1.4, 4.2);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(width, 320);
-    el.innerHTML = "";
-    el.appendChild(renderer.domElement);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
-    keyLight.position.set(4, 6, 5);
-    scene.add(keyLight, new THREE.AmbientLight(0x8899aa, 0.9));
-
-    const mat = new THREE.MeshStandardMaterial({ color: "#7c5cff", roughness: 0.24, metalness: 0.45 });
-    const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 2), mat);
-    scene.add(mesh);
-
-    let raf = 0;
-    const tick = () => {
-      if (!calmMode) {
-        mesh.rotation.y += 0.008;
-        mesh.rotation.x += 0.003;
-      }
-      renderer.render(scene, camera);
-      raf = requestAnimationFrame(tick);
-    };
-    tick();
-    return () => {
-      cancelAnimationFrame(raf);
-      renderer.dispose();
-    };
-  }, [calmMode]);
-
-  const runEval = async () => {
+  const loadWorkspace = useCallback(async (vaultId: string) => {
+    setLoading(true);
+    setLoadError(null);
     try {
-      const res = await fetch("/v1/evaluate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Idempotency-Key": `ui-${Date.now()}`,
-        },
-        body: JSON.stringify({}),
-      });
-      setResult(JSON.stringify(await res.json(), null, 2));
-    } catch {
-      setResult(JSON.stringify({ engine: "graphforge_kg", status: "offline_preview_ready" }, null, 2));
+      const [vaultList, vaultData] = await Promise.all([
+        fetchVaults(),
+        fetchVaultGraph(vaultId),
+      ]);
+      setVaults(vaultList);
+      setGraph(vaultData);
+    } catch (err) {
+      setLoadError(
+        err instanceof Error
+          ? err.message
+          : "Unable to connect to GraphForge KG sovereign API.",
+      );
+    } finally {
+      setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    void loadWorkspace(activeVaultId);
+  }, [activeVaultId, loadWorkspace]);
+
+  useEffect(() => {
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") {
+        setShortcutsOpen(false);
+        return;
+      }
+      if (inField) return;
+      if (e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+      } else if (e.key === "/") {
+        e.preventDefault();
+        setActiveTab("explorer");
+        setTimeout(() => searchRef.current?.focus(), 20);
+      } else if (e.key === "1") {
+        setActiveTab("explorer");
+      } else if (e.key === "2") {
+        setActiveTab("workbench");
+      } else if (e.key === "3") {
+        setActiveTab("ingestion");
+      } else if (e.key === "4") {
+        setActiveTab("export");
+      } else if (e.key === "5") {
+        setActiveTab("settings");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const cycleTheme = () => {
+    setTheme((prev) =>
+      prev === "obsidian" ? "daylight" : prev === "daylight" ? "high-contrast" : "obsidian",
+    );
   };
 
+  const activeVaultSummary = vaults.find((v) => v.id === activeVaultId);
+
   return (
-    <div className={sidebarCollapsed ? "shell collapsed" : "shell"}>
-      <aside className="sidebar" aria-label="Primary Workspace Navigation">
-        <div>
+    <div className={sidebarCollapsed ? "app-shell collapsed" : "app-shell"}>
+      <aside className="sidebar" aria-label="Primary Studio Navigation">
+        <div className="sidebar-top">
+          <div className="brand-row">
+            <div className="brand-mark" aria-hidden="true">GF</div>
+            {!sidebarCollapsed && (
+              <div className="brand-text">
+                <span className="brand-name">GraphForge KG</span>
+                <span className="brand-sub">Sovereign Ontology Studio</span>
+              </div>
+            )}
+          </div>
+
           <button
-            aria-label="Toggle Sidebar"
-            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            style={{ width: "100%", marginBottom: "1rem" }}
+            type="button"
+            className="btn btn-sm collapse-btn"
+            aria-label="Toggle navigation rail"
+            onClick={() => setSidebarCollapsed((c) => !c)}
           >
-            {sidebarCollapsed ? ">>" : "<< Collapse"}
+            {sidebarCollapsed ? ">" : "< Collapse"}
           </button>
-          <nav style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <button className={activeNav === "studio" ? "primary" : ""} onClick={() => setActiveNav("studio")}>
-              {sidebarCollapsed ? "3D" : "3D Studio"}
-            </button>
-            <button className={activeNav === "evaluate" ? "primary" : ""} onClick={() => { setActiveNav("evaluate"); runEval(); }}>
-              {sidebarCollapsed ? "API" : "Live Engine"}
-            </button>
-            <button className={activeNav === "governance" ? "primary" : ""} onClick={() => dialogRef.current?.showModal()}>
-              {sidebarCollapsed ? "GOV" : "Provenance & Pricing"}
-            </button>
+
+          <nav className="nav-list" aria-label="Workspace Views">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={activeTab === item.id ? "nav-item active" : "nav-item"}
+                aria-current={activeTab === item.id ? "page" : undefined}
+                onClick={() => setActiveTab(item.id)}
+              >
+                <span className="nav-label">
+                  {sidebarCollapsed ? item.short : item.label}
+                </span>
+                {!sidebarCollapsed && <kbd className="kbd kbd-subtle">{item.keyHint}</kbd>}
+              </button>
+            ))}
           </nav>
         </div>
-        <div style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
-          {!sidebarCollapsed && <div>Built by PyCentric</div>}
+
+        <div className="sidebar-footer">
+          <button
+            type="button"
+            className="btn btn-sm full-width"
+            onClick={() => setShortcutsOpen(true)}
+          >
+            {sidebarCollapsed ? "?" : "Keyboard Shortcuts ( ? )"}
+          </button>
+          {!sidebarCollapsed && (
+            <div className="org-footprint">
+              <span>PyCentric Sovereign Cloud</span>
+              <span className="tabular">R5,490.00 / mo | MIT</span>
+            </div>
+          )}
         </div>
       </aside>
 
-      <main style={{ padding: "1.5rem", maxWidth: 1180, width: "100%", margin: "0 auto" }}>
-        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <img
-              src="/assets/graphforge_architect.png"
-              alt="Naledi Mokoena, Principal Systems Architect"
-              width={72}
-              height={72}
-              style={{ borderRadius: "50%", objectFit: "cover", border: "2px solid var(--accent)" }}
-            />
-            <div>
-              <h1 style={{ margin: 0 }}>GraphForge KG</h1>
-              <p style={{ margin: 0, color: "var(--muted)" }}>Sovereign Codebase, SQL & PDF Knowledge-Graph Explorer</p>
-              <span className="kpi">R5,490.00 / mo (549,000 ZAR cents)</span>
+      <div className="workspace-column">
+        <header className="topbar">
+          <div className="topbar-left">
+            <div className="vault-switcher">
+              <label htmlFor="vault-select" className="label-sm">
+                Organization / Graph Vault
+              </label>
+              <select
+                id="vault-select"
+                className="input vault-select"
+                value={activeVaultId}
+                onChange={(e) => {
+                  setActiveVaultId(e.target.value);
+                  setHighlightedPath([]);
+                }}
+              >
+                {vaults.length > 0 ? (
+                  vaults.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.organization} / {v.name}
+                    </option>
+                  ))
+                ) : (
+                  <option value="vault-banking-ontology">
+                    PyCentric Sovereign Holdings / Core Banking Ontology
+                  </option>
+                )}
+              </select>
             </div>
+
+            {activeVaultSummary && (
+              <div className="kpi-strip" aria-label="Active Vault Telemetry">
+                <div className="kpi-cell">
+                  <span className="label-sm">Entities</span>
+                  <strong className="tabular">{graph?.node_count ?? activeVaultSummary.node_count}</strong>
+                </div>
+                <div className="kpi-cell">
+                  <span className="label-sm">Edges</span>
+                  <strong className="tabular">{graph?.edge_count ?? activeVaultSummary.edge_count}</strong>
+                </div>
+                <div className="kpi-cell">
+                  <span className="label-sm">Classification</span>
+                  <strong>{activeVaultSummary.classification}</strong>
+                </div>
+              </div>
+            )}
           </div>
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-            <button onClick={() => setTheme(theme === "dark" ? "light" : theme === "light" ? "high-contrast" : "dark")}>
+
+          <div className="topbar-right">
+            <div className="session-pill" title="Active Enterprise RBAC Session">
+              <img
+                src="/assets/graphforge_architect.png"
+                alt="Naledi Mokoena"
+                width={32}
+                height={32}
+                className="avatar"
+              />
+              <div className="session-meta">
+                <span className="session-name">Naledi Mokoena</span>
+                <span className="session-role">{rbacRole}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={cycleTheme}
+              aria-label="Switch color theme"
+            >
               Theme: {theme}
             </button>
-            <button onClick={() => setCalmMode(!calmMode)}>
-              Calm: {calmMode ? "ON" : "OFF"}
-            </button>
-            <button className="primary" onClick={runEval}>Run Evaluation</button>
           </div>
         </header>
 
-        <section style={{ marginTop: "1.25rem", border: "1px solid var(--border)", borderRadius: 16, padding: "1rem", background: "var(--surface)" }}>
-          <h2 style={{ marginTop: 0 }}>Interactive 3D Model Stage (graph)</h2>
-          <div ref={mountRef} style={{ width: "100%", height: 320 }} />
-        </section>
+        <main className="main-content">
+          {showOnboarding && (
+            <OnboardingBanner
+              onDismiss={() => setShowOnboarding(false)}
+              onOpenWorkbench={() => {
+                setShowOnboarding(false);
+                setActiveTab("workbench");
+              }}
+            />
+          )}
 
-        <section style={{ marginTop: "1rem", border: "1px solid var(--border)", borderRadius: 16, padding: "1rem", background: "var(--surface)" }}>
-          <h2 style={{ marginTop: 0 }}>Live Sovereign Engine Output (Idempotency-Key Enforced)</h2>
-          <pre style={{ overflowX: "auto", margin: 0 }}>{result}</pre>
-        </section>
+          {loadError && (
+            <div className="alert-error" role="alert">
+              <div>
+                <strong>Sovereign API Connection Error</strong>
+                <p>{loadError}</p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => void loadWorkspace(activeVaultId)}
+              >
+                Retry Connection
+              </button>
+            </div>
+          )}
 
-        <footer className="pycentric-footer">
-          <span>Developed by PyCentric | MIT Open-Core | POPIA Sovereign</span>
-          <span>GL-01..GL-10 Pre-Cutover GA</span>
+          {activeTab === "explorer" && (
+            <GraphCanvas
+              graph={graph}
+              loading={loading}
+              highlightedPath={highlightedPath}
+              searchRef={searchRef}
+              onJumpToQuery={(nodeId) => {
+                setPendingQuery(`Trace upstream and downstream lineage for ${nodeId} with POPIA citations.`);
+                setActiveTab("workbench");
+              }}
+            />
+          )}
+
+          {activeTab === "workbench" && (
+            <QueryWorkbench
+              key={`${activeVaultId}-${pendingQuery}`}
+              vaultId={activeVaultId}
+              vaultName={graph?.name || activeVaultId}
+              initialQuery={pendingQuery}
+              onPathDiscovered={setHighlightedPath}
+            />
+          )}
+
+          {activeTab === "ingestion" && (
+            <IngestionManager
+              graph={graph}
+              rbacRole={rbacRole}
+              onGraphUpdated={() => loadWorkspace(activeVaultId)}
+            />
+          )}
+
+          {activeTab === "export" && (
+            <ExportPanel
+              vaultId={activeVaultId}
+              vaultName={graph?.name || activeVaultId}
+            />
+          )}
+
+          {activeTab === "settings" && (
+            <SettingsPanel
+              theme={theme}
+              onThemeChange={setTheme}
+              rbacRole={rbacRole}
+              onRbacChange={setRbacRole}
+            />
+          )}
+        </main>
+
+        <footer className="studio-footer">
+          <span>GraphForge KG Enterprise v1.0 | Developed by PyCentric | MIT Open-Core</span>
+          <span className="tabular">Region: {graph?.region || "af-south-1 (Johannesburg)"} | POPIA S19 Sovereign</span>
         </footer>
+      </div>
 
-        <dialog ref={dialogRef}>
-          <h3>GraphForge KG - Commercial & Governance Provenance</h3>
-          <p><strong>Presenter:</strong> Naledi Mokoena, Principal Systems Architect</p>
-          <p><strong>Consolidated Sources:</strong> Graphify-Labs/graphify (Apache-2.0), langchain-ai/openwiki (MIT), refactoringhq/tolaria (CR-GHA-06 Clean-Room), obsidianmd/obsidian-skills (MIT)</p>
-          <p><strong>Standard Price:</strong> <span className="kpi">R5,490.00</span> (549,000 ZAR cents / $299 USD)</p>
-          <button className="primary" onClick={() => dialogRef.current?.close()}>Close</button>
-        </dialog>
-      </main>
+      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
   );
 }
