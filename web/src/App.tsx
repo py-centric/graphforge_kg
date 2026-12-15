@@ -121,7 +121,7 @@ export function App() {
   const activeVaultSummary = vaults.find((v) => v.id === activeVaultId);
 
   return (
-    <div className={sidebarCollapsed ? "app-shell collapsed" : "app-shell"}>
+    <div className={sidebarCollapsed ? "app-shell collapsed" : "app-shell"} data-theme={theme}>
       <aside className="sidebar" aria-label="Primary Studio Navigation">
         <div className="sidebar-top">
           <div className="brand-row">

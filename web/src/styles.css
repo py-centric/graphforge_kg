@@ -1,4 +1,5 @@
 :root,
+:root[data-theme="obsidian"],
 [data-theme="obsidian"] {
   color-scheme: dark;
   --bg: #0b0f19;
@@ -21,6 +22,7 @@
   --grid-dot: rgba(148, 163, 184, 0.16);
 }
 
+:root[data-theme="daylight"],
 [data-theme="daylight"] {
   color-scheme: light;
   --bg: #f8f7fc;
@@ -43,6 +45,7 @@
   --grid-dot: rgba(91, 33, 182, 0.14);
 }
 
+:root[data-theme="high-contrast"],
 [data-theme="high-contrast"] {
   color-scheme: dark;
   --bg: #000000;
@@ -341,6 +344,19 @@ code, pre, .mono-path, .code-textarea {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.explorer-grid > *,
+.workbench-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-header-row {
