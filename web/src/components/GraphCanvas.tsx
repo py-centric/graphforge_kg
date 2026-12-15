@@ -57,15 +57,11 @@ export function GraphCanvas({
 
   const positionedNodes = useMemo(() => {
     if (layoutMode === "topology") return filteredNodes;
-    const groups: Record<string, GraphNode[]> = {};
-    filteredNodes.forEach((n) => {
-      groups[n.kind] = groups[n.kind] || [];
-      groups[n.kind].push(n);
-    });
+    const groups = Object.groupBy(filteredNodes, (n) => n.kind);
     const cols = Object.keys(groups);
     const out: GraphNode[] = [];
     cols.forEach((col, cIdx) => {
-      groups[col].forEach((node, rIdx) => {
+      (groups[col] ?? []).forEach((node, rIdx) => {
         out.push({
           ...node,
           x: 130 + cIdx * 210,

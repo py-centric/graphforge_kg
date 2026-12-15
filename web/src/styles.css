@@ -119,18 +119,18 @@ code, pre, .mono-path, .code-textarea {
 /* Layout Shell */
 .app-shell {
   display: grid;
-  grid-template-columns: 248px 1fr;
+  grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
 }
 
 .app-shell.collapsed {
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 76px minmax(0, 1fr);
 }
 
 @media (max-width: 960px) {
   .app-shell,
   .app-shell.collapsed {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -272,7 +272,9 @@ code, pre, .mono-path, .code-textarea {
 }
 
 .vault-select {
-  min-width: 310px;
+  min-width: 0;
+  width: min(310px, 100%);
+  max-width: 100%;
   font-weight: 600;
 }
 
@@ -516,14 +518,15 @@ code, pre, .mono-path, .code-textarea {
 /* Explorer & SVG Canvas */
 .explorer-grid {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 1rem;
   align-items: start;
+  min-width: 0;
 }
 
 @media (max-width: 1180px) {
   .explorer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -544,7 +547,7 @@ code, pre, .mono-path, .code-textarea {
 }
 
 .search-input {
-  width: 270px;
+  width: min(270px, 100%);
 }
 
 .zoom-readout {
@@ -561,6 +564,8 @@ code, pre, .mono-path, .code-textarea {
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 20px 20px;
   overflow: auto;
+  max-width: 100%;
+  min-width: 0;
   height: 490px;
 }
 
@@ -640,6 +645,9 @@ code, pre, .mono-path, .code-textarea {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .inspector-header {

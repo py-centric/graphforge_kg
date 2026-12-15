@@ -50,6 +50,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    document
+      .querySelector('meta[name="color-scheme"]')
+      ?.setAttribute("content", theme === "daylight" ? "light" : "dark");
   }, [theme]);
 
   const loadWorkspace = useCallback(async (vaultId: string) => {
